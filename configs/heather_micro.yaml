@@ -1,0 +1,43 @@
+# Heather Micro — fast local preset for laptop / single-GPU smoke tests
+run:
+  name: heather-micro-dev
+  seed: 42
+  precision: fp32
+  total_tokens: 5000000
+
+model:
+  vocab_size: 8192
+  context_length: 512
+  d_model: 256
+  n_layers: 4
+  n_heads: 4
+  n_kv_heads: 2
+  ffn_mult: 2.667
+  rope_theta: 10000.0
+  tie_word_embeddings: true
+  vision:
+    enabled: true
+    image_size: 128
+    patch_size: 16
+    projector: mlp
+
+data:
+  manifest_path: data/manifests/heather_micro.json
+  modality_mix:
+    text: 0.70
+    image_text: 0.30
+  pack_sequences: true
+  num_workers: 2
+
+training:
+  micro_batch_size: 4
+  grad_accum_steps: 4
+  learning_rate: 6.0e-4
+  min_learning_rate: 6.0e-5
+  warmup_steps: 50
+  weight_decay: 0.1
+  grad_clip: 1.0
+  log_interval: 5
+  eval_interval: 100
+  checkpoint_interval: 250
+  checkpoint_dir: checkpoints/heather-micro

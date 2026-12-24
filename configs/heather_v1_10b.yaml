@@ -1,0 +1,43 @@
+# Heather v1 — 10B-token multimodal foundation run (starter config)
+run:
+  name: heather-v1-foundation-10b
+  seed: 42
+  precision: bf16
+  total_tokens: 10000000000
+
+model:
+  vocab_size: 32768
+  context_length: 2048
+  d_model: 1280
+  n_layers: 20
+  n_heads: 20
+  n_kv_heads: 4
+  ffn_mult: 2.667
+  rope_theta: 10000.0
+  tie_word_embeddings: true
+  vision:
+    enabled: true
+    image_size: 224
+    patch_size: 16
+    projector: mlp
+
+data:
+  manifest_path: data/manifests/heather_v1_10b.json
+  modality_mix:
+    text: 0.75
+    image_text: 0.25
+  pack_sequences: true
+  num_workers: 4
+
+training:
+  micro_batch_size: 8
+  grad_accum_steps: 32
+  learning_rate: 3.0e-4
+  min_learning_rate: 3.0e-5
+  warmup_steps: 1000
+  weight_decay: 0.1
+  grad_clip: 1.0
+  log_interval: 10
+  eval_interval: 500
+  checkpoint_interval: 1000
+  checkpoint_dir: checkpoints/heather-v1-10b
